@@ -1,0 +1,230 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+enum Role {
+  PASSENGER
+  DRIVER
+  ADMIN
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum RideStatus {
+  REQUESTED
+  ACCEPTED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  CASH
+  UPI
+  QR
+}
+
+enum ReputationTier {
+  BRONZE
+  SILVER
+  GOLD
+}
+
+model User {
+  id            String    @id @default(uuid())
+  name          String
+  email         String    @unique
+  passwordHash  String
+  phone         String?   @unique
+  role          Role      @default(PASSENGER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  driverProfile Driver?
+  ridesAsPassenger Ride[] @relation("PassengerRides")
+  givenRatings     Rating[] @relation("RatingRater")
+  receivedRatings  Rating[] @relation("RatingRatee")
+  scheduledRides   ScheduledRide[]
+  emergencyContacts EmergencyContact[]
+}
+
+model EmergencyContact {
+  id        String   @id @default(uuid())
+  userId    String
+  name      String
+  phone     String
+  relation  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Driver {
+  id                 String             @id @default(uuid())
+  userId             String             @unique
+  licenseNumber      String             @unique
+  verificationStatus VerificationStatus @default(PENDING)
+  isOnline           Boolean            @default(false)
+  currentLat         Float?
+  currentLng         Float?
+  
+  // Advanced Features Fields
+  batteryLevel       Int                @default(100)
+  acceptanceRate     Float              @default(100.0)
+  reputationTier     ReputationTier     @default(BRONZE)
+  currentWorkload    Int                @default(0) // active passengers
+
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicle            Vehicle?
+  ridesAsDriver      Ride[]             @relation("DriverRides")
+
+  @@index([isOnline])
+  @@index([currentLat, currentLng])
+}
+
+model Vehicle {
+  id           String   @id @default(uuid())
+  driverId     String   @unique
+  make         String
+  model        String
+  licensePlate String   @unique
+  capacity     Int      @default(4)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  driver       Driver   @relation(fields: [driverId], references: [id], onDelete: Cascade)
+}
+
+model Ride {
+  id               String     @id @default(uuid())
+  passengerId      String
+  driverId         String?
+  pickupLat        Float
+  pickupLng        Float
+  pickupAddress    String
+  dropoffLat       Float
+  dropoffLng       Float
+  dropoffAddress   String
+  status           RideStatus @default(REQUESTED)
+  fare             Float?
+  distance         Float?     // in kilometers/meters
+  duration         Int?       // in seconds/minutes
+
+  // Advanced Features Fields
+  isEmergency      Boolean    @default(false)
+  isPooled         Boolean    @default(false)
+  poolGroupId      String?
+  estimatedWaitTime Int?      // in seconds
+  carbonSaved      Float?     // in kg CO2 equivalent
+
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  passenger        User       @relation("PassengerRides", fields: [passengerId], references: [id], onDelete: Cascade)
+  driver           Driver?    @relation("DriverRides", fields: [driverId], references: [id])
+  statusHistory    RideStatusHistory[]
+  rating           Rating?
+  payment          Payment?
+}
+
+model RideStatusHistory {
+  id        String     @id @default(uuid())
+  rideId    String
+  status    RideStatus
+  createdAt DateTime   @default(now())
+
+  ride      Ride       @relation(fields: [rideId], references: [id], onDelete: Cascade)
+
+  @@index([rideId, status])
+}
+
+model Rating {
+  id        String   @id @default(uuid())
+  rideId    String   @unique
+  raterId   String
+  rateeId   String
+  score     Int
+  feedback  String?
+  createdAt DateTime @default(now())
+
+  ride      Ride     @relation(fields: [rideId], references: [id], onDelete: Cascade)
+  rater     User     @relation("RatingRater", fields: [raterId], references: [id], onDelete: Cascade)
+  ratee     User     @relation("RatingRatee", fields: [rateeId], references: [id], onDelete: Cascade)
+
+  @@index([rateeId])
+}
+
+model ScheduledRide {
+  id             String   @id @default(uuid())
+  passengerId    String
+  pickupTime     DateTime
+  pickupLat      Float
+  pickupLng      Float
+  pickupAddress  String
+  dropoffLat     Float
+  dropoffLng     Float
+  dropoffAddress String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  passenger      User     @relation(fields: [passengerId], references: [id], onDelete: Cascade)
+}
+
+model Payment {
+  id            String        @id @default(uuid())
+  rideId        String        @unique
+  amount        Float
+  status        PaymentStatus @default(PENDING)
+  method        PaymentMethod
+  transactionId String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  ride          Ride          @relation(fields: [rideId], references: [id], onDelete: Cascade)
+}
+
+// Analytics and Prediction Models
+model CampusEvent {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  startTime   DateTime
+  endTime     DateTime
+  locationLat Float
+  locationLng Float
+  impactLevel Int      @default(1) // 1 to 5 indicating severity/demand scale
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model LocationQR {
+  id        String   @id @default(uuid())
+  code      String   @unique // The unique string embedded in the QR
+  name      String   // e.g., "Library Main Entrance"
+  lat       Float
+  lng       Float
+  createdAt DateTime @default(now())
+}
