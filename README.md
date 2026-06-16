@@ -8,6 +8,8 @@
 ![Socket.io](https://img.shields.io/badge/Socket.io-010101?style=flat&logo=socketdotio&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat)
 
+![Landing Page Preview](docs/images/landing_page.png)
+
 **A Real-Time Campus Mobility & Ride Management Platform** built for IIT Roorkee.
 
 CampusRide is a venture-grade full-stack platform designed to seamlessly connect passengers and drivers within a campus environment. Moving away from manual requests and chaotic coordination, this platform features a **Smart Auto-Dispatch Engine**, **Live Digital Twin Telemetry**, and predictive demand forecasting.
