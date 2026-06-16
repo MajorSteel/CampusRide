@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+:root {
+  --background: 0 0% 100%;       /* #FFFFFF */
+  --foreground: 220 39% 11%;     /* #111827 Text Primary */
+  --card: 0 0% 100%;             /* #FFFFFF */
+  --card-foreground: 220 39% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 39% 11%;
+  --primary: 221 83% 53%;        /* #2563EB Primary Base */
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96%;      /* #F3F4F6 */
+  --secondary-foreground: 222 47% 11%;
+  --muted: 210 40% 96%;          /* #FAFAFA Secondary Bg */
+  --muted-foreground: 215 16% 47%; /* #6B7280 Text Secondary */
+  --accent: 210 40% 96%;
+  --accent-foreground: 222 47% 11%;
+  --destructive: 0 84% 60%;      /* #EF4444 Danger */
+  --destructive-foreground: 210 40% 98%;
+  --success: 142 71% 45%;        /* #22C55E Success */
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;         /* #F59E0B Warning */
+  --warning-foreground: 0 0% 100%;
+  --map-accent: 199 89% 48%;     /* #0EA5E9 Map Accent */
+  --map-hotspot: 25 95% 53%;     /* #F97316 Heatmap Accent */
+  
+  --border: 220 13% 91%;         /* #E5E7EB */
+  --input: 220 13% 91%;
+  --ring: 221 83% 53%;
+  --radius: 0.5rem;              /* Soft edges */
+  
+  /* Font Family - Inter will be loaded via Next.js */
+  --font-sans: "Inter", "SF Pro Display", sans-serif;
+}
+
+/* Force light mode */
+.dark {
+  --background: 0 0% 100%;
+  --foreground: 220 39% 11%;
+}
+
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  --color-map-accent: hsl(var(--map-accent));
+  --color-map-hotspot: hsl(var(--map-hotspot));
+  
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  
+  --font-sans: var(--font-sans);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Attio inspired utility classes */
+@layer utilities {
+  .panel-solid {
+    @apply bg-white/98 border border-gray-200 shadow-sm rounded-2xl;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-200 ease-out hover:-translate-y-[2px] hover:shadow-md;
+  }
+  
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
