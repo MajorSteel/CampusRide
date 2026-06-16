@@ -1,5 +1,13 @@
 # CampusRide
 
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat&logo=tailwind-css&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat&logo=prisma&logoColor=white)
+![Socket.io](https://img.shields.io/badge/Socket.io-010101?style=flat&logo=socketdotio&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat)
+
 **A Real-Time Campus Mobility & Ride Management Platform** built for IIT Roorkee.
 
 CampusRide is a venture-grade full-stack platform designed to seamlessly connect passengers and drivers within a campus environment. Moving away from manual requests and chaotic coordination, this platform features a **Smart Auto-Dispatch Engine**, **Live Digital Twin Telemetry**, and predictive demand forecasting.
